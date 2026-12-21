@@ -1,0 +1,86 @@
+
+name: CI CD AgendaTurnos
+
+# Se ejecuta al subir cambios o crear un pull request
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  # Primera etapa: construir la imagen Docker
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Construir imagen Docker
+        run: docker build -t agendaturnos:test .
+
+  # Segunda etapa: comprobar los archivos y la configuracion
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Validar archivos de la pagina
+        run: |
+          test -f src/index.html
+          test -f src/styles.css
+          test -f src/verificacion.html
+          grep -q "Medicina General" src/index.html
+          grep -q "Pediatría" src/index.html
+          grep -q "Traumatología" src/index.html
+          grep -q "Solicitud de hora" src/index.html
+          grep -q "OK - Servicio disponible" src/verificacion.html
+
+      - name: Validar Docker Compose
+        run: docker compose config -q
+
+  # Tercera etapa: desplegar solo cuando las pruebas aprueban
+  # y el cambio se sube directamente a main
+  deploy:
+    needs: [build, test]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar codigo
+        uses: actions/checkout@v4
+
+      - name: Levantar servicio
+        run: docker compose up -d --build
+
+      - name: Verificar estado de contenedores
+        run: docker compose ps
+
+      - name: Comprobar pagina y ruta de verificacion
+        run: |
+          for intento in 1 2 3 4 5 6 7 8 9 10; do
+            if curl --fail --silent http://localhost:8080/verificacion.html \
+               | grep -q "OK - Servicio disponible"; then
+              echo "Servicio funcionando correctamente"
+              break
+            fi
+            if [ "$intento" -eq 10 ]; then
+              echo "Error: servicio no disponible"
+              exit 1
+            fi
+            sleep 3
+          done
+          curl --fail --silent http://localhost:8080/ \
+            | grep -q "AgendaTurnos"
+
+      - name: Revisar logs
+        if: always()
+        run: docker compose logs --tail 20
+
+      - name: Detener contenedores
+        if: always()
+        run: docker compose down

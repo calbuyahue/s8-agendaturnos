@@ -1,0 +1,26 @@
+
+# Servicio web AgendaTurnos
+services:
+  agendaturnos:
+    # Construye la imagen desde Dockerfile
+    build: .
+    container_name: agendaturnos
+    # Publica la página en localhost:8080
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    # Comprueba que la página de verificación responda
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/verificacion.html"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    # Limita el consumo para la simulación
+    mem_limit: 256m
+    cpus: 0.50
+    # Evita acumulación excesiva de logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

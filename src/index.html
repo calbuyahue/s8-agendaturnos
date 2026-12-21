@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AgendaTurnos - Atención Médica</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>AgendaTurnos</h1>
+        <p>Portal de información y solicitud de horas médicas</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Especialidades disponibles</h2>
+            <div class="tarjetas">
+                <article>
+                    <h3>Medicina General</h3>
+                    <p>Lunes a viernes</p>
+                    <p>09:00 - 17:00</p>
+                </article>
+                <article>
+                    <h3>Pediatría</h3>
+                    <p>Lunes, miércoles y viernes</p>
+                    <p>10:00 - 16:00</p>
+                </article>
+                <article>
+                    <h3>Traumatología</h3>
+                    <p>Martes y jueves</p>
+                    <p>09:00 - 15:00</p>
+                </article>
+            </div>
+            <p class="nota">Horarios simulados para fines académicos.</p>
+        </section>
+
+        <section>
+            <h2>Solicitud de hora médica</h2>
+            <form>
+                <label for="nombre">Nombre del paciente</label>
+                <input id="nombre" type="text" placeholder="Nombre de ejemplo">
+
+                <label for="especialidad">Especialidad</label>
+                <select id="especialidad">
+                    <option>Medicina General</option>
+                    <option>Pediatría</option>
+                    <option>Traumatología</option>
+                </select>
+
+                <label for="fecha">Fecha solicitada</label>
+                <input id="fecha" type="date">
+
+                <button type="button" disabled>Solicitud no habilitada</button>
+            </form>
+            <p class="nota">Formulario demostrativo. No guarda ni envía datos.</p>
+        </section>
+
+        <section>
+            <h2>Estado del servicio</h2>
+            <p class="estado">Servicio web disponible</p>
+            <a href="verificacion.html">Comprobar servicio</a>
+        </section>
+    </main>
+
+    <footer>AgendaTurnos - Proyecto académico DevOps IACC 2026</footer>
+</body>
+</html>

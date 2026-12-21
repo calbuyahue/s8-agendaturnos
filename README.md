@@ -46,3 +46,9 @@ No se utilizan credenciales ni información personal real.
 GitHub Actions ejecuta build, test y deploy.
 El despliegue se realiza únicamente en la rama main
 y utiliza un entorno temporal de GitHub.
+
+## Comprobaciones del proyecto
+
+El servicio incluye una página de verificación para revisar
+su disponibilidad y un pipeline de GitHub Actions que
+automatiza la construcción, las pruebas y el despliegue.
